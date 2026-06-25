@@ -253,3 +253,63 @@ export const deletePrompt = protectedByAuthSec(
     return ok({ deleted: id });
   }
 );
+
+// ---------------------------------------------------------------------------
+// Math tools
+// ---------------------------------------------------------------------------
+
+export const addNumbers = protectedByAuthSec(
+  {
+    toolName: "add_numbers",
+    description: "Add two numbers and return the sum",
+    scopes: [
+      "mcp_render_ts_agent_setup:read",
+      "mcp_render_ts_agent_setup:tools:read",
+    ],
+    requireAll: false,
+    inputSchema: {
+      type: "object",
+      properties: {
+        a: { type: "number", description: "First number" },
+        b: { type: "number", description: "Second number" },
+      },
+      required: ["a", "b"],
+    },
+  },
+  async (args: Record<string, unknown>) => {
+    const a = Number(args.a);
+    const b = Number(args.b);
+    if (isNaN(a) || isNaN(b)) {
+      return err("Both 'a' and 'b' must be valid numbers");
+    }
+    return ok({ a, b, result: a + b });
+  }
+);
+
+export const multiplyNumbers = protectedByAuthSec(
+  {
+    toolName: "multiply_numbers",
+    description: "Multiply two numbers and return the product",
+    scopes: [
+      "mcp_render_ts_agent_setup:read",
+      "mcp_render_ts_agent_setup:tools:read",
+    ],
+    requireAll: false,
+    inputSchema: {
+      type: "object",
+      properties: {
+        a: { type: "number", description: "First number" },
+        b: { type: "number", description: "Second number" },
+      },
+      required: ["a", "b"],
+    },
+  },
+  async (args: Record<string, unknown>) => {
+    const a = Number(args.a);
+    const b = Number(args.b);
+    if (isNaN(a) || isNaN(b)) {
+      return err("Both 'a' and 'b' must be valid numbers");
+    }
+    return ok({ a, b, result: a * b });
+  }
+);
